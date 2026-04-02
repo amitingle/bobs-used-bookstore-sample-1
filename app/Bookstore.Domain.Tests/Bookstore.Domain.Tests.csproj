@@ -3,6 +3,7 @@
   <PropertyGroup>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
+    <LangVersion>12</LangVersion>
     <Nullable>enable</Nullable>
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
@@ -15,5 +16,6 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="*" />
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="xunit.runner.console" Version="*" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="9.0.1" />
   </ItemGroup>
 </Project>

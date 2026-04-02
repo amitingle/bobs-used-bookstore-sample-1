@@ -1,6 +1,5 @@
 ﻿using Amazon.S3;
 using Amazon.S3.Model;
-using Amazon.S3.Transfer;
 using Bookstore.Domain;
 using Microsoft.Extensions.Configuration;
 using System.IO;
@@ -11,12 +10,12 @@ namespace Bookstore.Data.FileServices
     public class S3FileService : IFileService
     {
         private readonly IConfiguration configuration;
-        private readonly TransferUtility transferUtility;
+        private readonly IAmazonS3 s3Client;
 
         public S3FileService(IConfiguration configuration, IAmazonS3 s3Client)
         {
             this.configuration = configuration;
-            transferUtility = new TransferUtility(s3Client);
+            this.s3Client = s3Client;
         }
 
         public async Task DeleteAsync(string filePath)
@@ -30,7 +29,7 @@ namespace Bookstore.Data.FileServices
                 Key = Path.GetFileName(filePath)
             };
 
-            await transferUtility.S3Client.DeleteObjectAsync(request);
+            await s3Client.DeleteObjectAsync(request);
         }
 
         public async Task<string> SaveAsync(Stream contents, string filename)
@@ -41,14 +40,14 @@ namespace Bookstore.Data.FileServices
             var uniqueFilename = $"{Path.GetFileNameWithoutExtension(Path.GetRandomFileName())}{Path.GetExtension(filename)}";
             var cloudFrontDomain = configuration["AWS:CloudFrontDomain"];
 
-            var request = new TransferUtilityUploadRequest
+            var request = new PutObjectRequest
             {
                 BucketName = bucketName,
                 InputStream = contents,
                 Key = uniqueFilename
             };
 
-            await transferUtility.UploadAsync(request);
+            await s3Client.PutObjectAsync(request);
 
             return $"{cloudFrontDomain}/{uniqueFilename}";
         }
