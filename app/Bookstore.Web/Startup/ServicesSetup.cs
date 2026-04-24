@@ -1,4 +1,5 @@
-﻿using Amazon.Rekognition;
+using Amazon.Extensions.NETCore.Setup;
+using Amazon.Rekognition;
 using Amazon.S3;
 using Amazon.SecretsManager.Model;
 using Amazon.SecretsManager;
@@ -71,7 +72,7 @@ namespace Bookstore.Web.Startup
                 if (options != null)
                 {
                     // local "integrated" debug mode using credentials/region in appsettings
-                    secretsManagerClient = options.CreateServiceClient<IAmazonSecretsManager>();
+                    secretsManagerClient = options.CreateServiceClient<AmazonSecretsManagerClient>();
                 }
                 else
                 {
