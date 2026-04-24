@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 
@@ -10,7 +10,7 @@ namespace Bookstore.Web.Startup
         {
             if (!builder.Environment.IsDevelopment())
             {
-                builder.Configuration.AddSystemsManager("/BobsBookstore/");
+                builder.Configuration.AddEnvironmentVariables();
             }
 
             return builder;

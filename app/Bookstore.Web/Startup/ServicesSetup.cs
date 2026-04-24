@@ -1,4 +1,5 @@
-﻿using Amazon.Rekognition;
+using Amazon.Extensions.NETCore.Setup;
+using Amazon.Rekognition;
 using Amazon.S3;
 using Amazon.SecretsManager.Model;
 using Amazon.SecretsManager;
