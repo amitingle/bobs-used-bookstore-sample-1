@@ -1,4 +1,4 @@
-﻿using Amazon.Rekognition;
+using Amazon.Rekognition;
 using Amazon.S3;
 using Amazon.SecretsManager.Model;
 using Amazon.SecretsManager;
@@ -27,8 +27,8 @@ namespace Bookstore.Web.Startup
             });
 
             builder.Services.AddDefaultAWSOptions(builder.Configuration.GetAWSOptions());
-            builder.Services.AddAWSService<IAmazonS3>();
-            builder.Services.AddAWSService<IAmazonRekognition>();
+            builder.Services.AddSingleton(typeof(IAmazonS3), new Amazon.S3.AmazonS3Client());
+            builder.Services.AddSingleton(typeof(IAmazonRekognition), new Amazon.Rekognition.AmazonRekognitionClient());
 
             var connString = GetDatabaseConnectionString(builder.Configuration);
             builder.Services.AddDbContext<ApplicationDbContext>(option => option.UseSqlServer(connString));
@@ -71,7 +71,7 @@ namespace Bookstore.Web.Startup
                 if (options != null)
                 {
                     // local "integrated" debug mode using credentials/region in appsettings
-                    secretsManagerClient = options.CreateServiceClient<IAmazonSecretsManager>();
+                    secretsManagerClient = options.CreateServiceClient<AmazonSecretsManagerClient>();
                 }
                 else
                 {

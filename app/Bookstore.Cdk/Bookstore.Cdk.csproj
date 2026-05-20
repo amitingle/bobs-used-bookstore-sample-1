@@ -4,10 +4,13 @@
     <OutputType>Exe</OutputType>
     <RollForward>Major</RollForward>
     <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Amazon.CDK.Lib" Version="2.223.0" />
+    <PackageReference Include="Amazon.CDK.Lib" Version="2.170.0" />
     <PackageReference Include="Constructs" Version="10.4.2" />
     <PackageReference Include="Amazon.Jsii.Analyzers" Version="*" />
+    <PackageReference Include="System.Text.Encodings.Web" Version="8.0.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.0" />
   </ItemGroup>
 </Project>
